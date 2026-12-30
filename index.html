@@ -4,55 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Native Threads</title>
+<title>NATIVE THREADS | Wear Your Identity</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;border-bottom:1px solid #333}
-header h1{letter-spacing:4px;margin:0}
-.hero{text-align:center;padding:75px 15px}
-.hero h2{font-size:42px;margin:10px}
-.hero p{letter-spacing:3px;color:#aaa}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:15px}
-.product{background:#171717;padding:10px;text-align:center}
-.product img{width:100%;height:190px;object-fit:cover}
-.product h3{font-size:15px}
-.price{color:#ccc}
-.order{display:block;background:white;color:black;padding:12px;text-decoration:none;font-weight:bold;margin:12px 0}
-footer{text-align:center;padding:35px;color:#888}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 15px;text-align:center;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;letter-spacing:5px}
+nav{text-align:center;padding:13px}
+nav a{color:#aaa;text-decoration:none;margin:0 12px;font-size:12px;letter-spacing:2px}
+.hero{min-height:380px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 15px;background:linear-gradient(#0009,#000c),url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200') center/cover}
+.hero small{letter-spacing:5px;color:#ccc}
+.hero h1{font-size:48px;line-height:1;margin:20px 0;font-weight:900}
+.hero p{letter-spacing:2px;color:#ddd}
+.shop{padding:30px 14px}
+.heading{text-align:center;letter-spacing:4px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:#171717;padding:10px}
+.card img{width:100%;height:190px;object-fit:cover}
+.card h3{font-size:14px;letter-spacing:1px}
+.price{color:#bbb;font-weight:bold}
+select,input{width:100%;padding:11px;margin:5px 0;background:#080808;color:white;border:1px solid #444}
+button{width:100%;padding:13px;background:white;color:black;font-weight:bold;border:0;margin-top:8px;cursor:pointer}
+.about{text-align:center;padding:45px 20px;background:#151515}
+.about h2{letter-spacing:4px}
+.about p{color:#aaa;line-height:1.7}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+@media(max-width:350px){.grid{grid-template-columns:1fr}.hero h1{font-size:38px}}
 </style>
 </head>
 <body>
-<header><h1>NATIVE THREADS</h1></header>
+
+<header>
+<div class="logo">NATIVE THREADS</div>
+</header>
+
+<nav>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
 <section class="hero">
-<p>WEAR YOUR IDENTITY</p>
-<h2>OWN YOUR STYLE.</h2>
-<p>ROOTED IN IDENTITY. WORN WITH PRIDE.</p>
+<small>ROOTED IN IDENTITY</small>
+<h1>OWN YOUR<br>STYLE.</h1>
+<p>WEAR YOUR IDENTITY.</p>
 </section>
-<section class="products">
-<div class="product">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="Black T-shirt">
-<h3>CLASSIC TEE</h3><p class="price">₹599</p>
-<a class="order" href="https://wa.me/919380550301?text=Hi%20Native%20Threads%2C%20I%20want%20to%20order%20Classic%20Tee.%20Please%20share%20details." target="_blank">ORDER NOW</a>
+
+<section class="shop" id="shop">
+<h2 class="heading">NEW COLLECTION</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="Classic T-shirt">
+<h3>CLASSIC TEE</h3>
+<p class="price">₹599</p>
+<select id="s1"><option value="">Choose Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<input id="q1" type="number" min="1" value="1">
+<button onclick="order('Classic Tee',599,'s1','q1')">ORDER NOW</button>
 </div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500" alt="Streetwear T-shirt">
-<h3>OVERSIZED TEE</h3><p class="price">₹899</p>
-<a class="order" href="https://wa.me/919380550301?text=Hi%20Native%20Threads%2C%20I%20want%20to%20order%20Oversized%20Tee.%20Please%20share%20details." target="_blank">ORDER NOW</a>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500" alt="Oversized T-shirt">
+<h3>OVERSIZED TEE</h3>
+<p class="price">₹899</p>
+<select id="s2"><option value="">Choose Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<input id="q2" type="number" min="1" value="1">
+<button onclick="order('Oversized Tee',899,'s2','q2')">ORDER NOW</button>
 </div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500" alt="T-shirt">
-<h3>URBAN TEE</h3><p class="price">₹699</p>
-<a class="order" href="https://wa.me/919380550301?text=Hi%20Native%20Threads%2C%20I%20want%20to%20order%20Urban%20Tee.%20Please%20share%20details." target="_blank">ORDER NOW</a>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500" alt="Urban T-shirt">
+<h3>URBAN TEE</h3>
+<p class="price">₹699</p>
+<select id="s3"><option value="">Choose Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<input id="q3" type="number" min="1" value="1">
+<button onclick="order('Urban Tee',699,'s3','q3')">ORDER NOW</button>
 </div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500" alt="White T-shirt">
-<h3>ESSENTIAL TEE</h3><p class="price">₹799</p>
-<a class="order" href="https://wa.me/919380550301?text=Hi%20Native%20Threads%2C%20I%20want%20to%20order%20Essential%20Tee.%20Please%20share%20details." target="_blank">ORDER NOW</a>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500" alt="Essential T-shirt">
+<h3>ESSENTIAL TEE</h3>
+<p class="price">₹799</p>
+<select id="s4"><option value="">Choose Size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+<input id="q4" type="number" min="1" value="1">
+<button onclick="order('Essential Tee',799,'s4','q4')">ORDER NOW</button>
+</div>
+
 </div>
 </section>
-<footer>© 2026 NATIVE THREADS · WEAR YOUR IDENTITY</footer>
+
+<section class="about" id="about">
+<h2>OUR IDENTITY</h2>
+<p>Native Threads is more than clothing.<br>
+It is confidence, culture and streetwear.<br>
+Wear your identity. Own your style.</p>
+</section>
+
+<footer id="contact">
+<h3>NATIVE THREADS</h3>
+<p>WEAR YOUR IDENTITY.</p>
+<p>© 2026 NATIVE THREADS. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+function order(product,price,sizeId,qtyId){
+const size=document.getElementById(sizeId).value;
+const qty=parseInt(document.getElementById(qtyId).value);
+if(!size){alert("Please select your size");return;}
+if(!Number.isInteger(qty)||qty<1){alert("Enter valid quantity");return;}
+const total=price*qty;
+const message="Hello Native Threads! I want to order.\n\nProduct: "+product+"\nSize: "+size+"\nQuantity: "+qty+"\nPrice: ₹"+price+"\nTotal: ₹"+total+"\n\nName:\nDelivery Address:\n";
+window.open("https://wa.me/919380550301?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+
 </body>
 </html>
+
 
 
